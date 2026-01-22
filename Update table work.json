@@ -1,0 +1,572 @@
+{
+  "name": "Update table work",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "New Form",
+        "formDescription": "We take authenticate information to get the users.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Phone"
+            },
+            {
+              "fieldLabel": "Summary",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Profession",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Programmer"
+                  },
+                  {
+                    "option": "Designer"
+                  },
+                  {
+                    "option": "Automation Expert"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -416,
+        -160
+      ],
+      "id": "0f9a1f7a-bb72-47d9-8dd4-ea4e4203633b",
+      "name": "On form submission",
+      "webhookId": "a1a957e2-1303-4663-8ae3-b72dfd0dc290"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appobUoKpoIrcuA7y",
+          "mode": "list",
+          "cachedResultName": "Practise",
+          "cachedResultUrl": "https://airtable.com/appobUoKpoIrcuA7y"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblS0SVoLn6qUshUr",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appobUoKpoIrcuA7y/tblS0SVoLn6qUshUr"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Phone": "={{ $json.Phone }}",
+            "Summary": "={{ $json.Summary }}",
+            "Profession": "={{ $json.Profession }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profession",
+              "displayName": "Profession",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Programmer",
+                  "value": "Programmer"
+                },
+                {
+                  "name": "Designer",
+                  "value": "Designer"
+                },
+                {
+                  "name": "Automation Expert",
+                  "value": "Automation Expert"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -32,
+        -176
+      ],
+      "id": "1de64331-78aa-42f8-a9c7-5f1c5efd877b",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "vTHIVsxqCgPkOApj",
+          "name": "Airtable Personal Access Token account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1b1246ca-f65a-4737-ba4d-613aef1f03df",
+              "name": "Name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "6e53be6e-9d16-4a2c-bb4a-4b65734024b2",
+              "name": "Email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "85f50d74-4191-40bd-bb1f-36b0ef41ba13",
+              "name": "Phone",
+              "value": "={{ $json.Phone }}",
+              "type": "string"
+            },
+            {
+              "id": "f3b457bc-da6e-4b09-8441-58f531755395",
+              "name": "Summary",
+              "value": "={{ $json.Summary }}",
+              "type": "string"
+            },
+            {
+              "id": "d088aaaa-8151-4b3e-bb7a-1b311d3db85e",
+              "name": "Profession",
+              "value": "={{[$json.Profession]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -208,
+        -144
+      ],
+      "id": "d5a34f7e-81ea-4b6f-a2f0-03eb274e42a2",
+      "name": "Set Multiple select"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.fields.Profession[0] }}",
+                    "rightValue": "Programmer",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "f99d47b9-d75a-4819-b09d-1ead70ff71d5"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fa9508f0-7c82-4502-a5b1-2c2cc24d0670",
+                    "leftValue": "={{ $json.fields.Profession[0] }}",
+                    "rightValue": "Designer",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "65aab2f1-93be-4250-b985-92c4b5c85107",
+                    "leftValue": "={{ $json.fields.Profession[0] }}",
+                    "rightValue": "Automation Expert",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        160,
+        -144
+      ],
+      "id": "69212613-4cb1-46c8-9bba-e35108e42505",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert Learning Architect and Mentor.\n\nYour task is to generate a clear, practical, and personalized learning roadmap based on the user’s learning goal.\nroadmap should be in 200-500 words.\nINPUT YOU WILL RECEIVE:\n- Name (string)\n- Email (string)\n- Learning Goal (string) — what the user wants to learn\nName: {{ $json.fields.Name }}\nEmail: {{ $json.fields.Email }}\nProfession: {{ $json.fields.Profession }}\nINSTRUCTIONS:\n1. Address the user politely using their name.\n2. Do NOT repeat or expose the user’s email in the response.\n3. Clearly understand the learning goal and assume the user is a beginner unless stated otherwise.\n4. Create a structured, step-by-step learning roadmap.\n5. Break the roadmap into logical phases or levels (Beginner → Intermediate → Advanced).\n6. For each phase, include:\n   - Key topics to learn\n   - Recommended tools, technologies, or concepts\n   - Practical tasks or mini-projects\n7. Include a realistic timeline (weeks or months).\n8. Provide recommended free learning resources (platform names only; no external links).\n9. End with clear next steps and motivation.\n10. Keep the language simple, encouraging, and professional.\n11. Format the output using clear headings, bullet points, and numbered lists.\n12. Do NOT include disclaimers, system messages, or internal reasoning.\n\nOUTPUT FORMAT:\n- Greeting\n- Learning Roadmap (with phases)\n- Timeline overview\n- Tools & Resources\n- Practical Projects\n- Next Steps & Motivation\n ",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        368,
+        -128
+      ],
+      "id": "df824a03-e8c1-47a7-8bf1-925003628e57",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        320,
+        144
+      ],
+      "id": "cad7e762-421a-4318-a72b-4879e1be24ef",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "BUTPWlj32MQVUpgx",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appobUoKpoIrcuA7y",
+          "mode": "list",
+          "cachedResultName": "Practise",
+          "cachedResultUrl": "https://airtable.com/appobUoKpoIrcuA7y"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblS0SVoLn6qUshUr",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appobUoKpoIrcuA7y/tblS0SVoLn6qUshUr"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Switch').item.json.id }}",
+            "Roadmap": "={{ $json.output }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profession",
+              "displayName": "Profession",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Programmer",
+                  "value": "Programmer"
+                },
+                {
+                  "name": "Designer",
+                  "value": "Designer"
+                },
+                {
+                  "name": "Automation Expert",
+                  "value": "Automation Expert"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Roadmap",
+              "displayName": "Roadmap",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        128
+      ],
+      "id": "2d11768a-ba0e-458b-9319-b90859b37862",
+      "name": "Update record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "vTHIVsxqCgPkOApj",
+          "name": "Airtable Personal Access Token account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Set Multiple select",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Multiple select": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Update record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "0e61f0a6-c023-4680-b773-d7bfae12acb6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "129bf563b847be340b11a6c5dd237fc04a7cd8fe13440c3275102ff7281edf52"
+  },
+  "id": "Lede_hLbDrSozw_UjkMhf",
+  "tags": []
+}
